@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jasa Joki Profesional</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --neon: #6cf3ff;
+        --gold: #ffd36c;
+        --dark: #0b0f14;
+        --glass: rgba(255, 255, 255, 0.08);
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Poppins", sans-serif;
+      }
+      body {
+        min-height: 100vh;
+        color: #fff;
+        background: radial-gradient(
+            1200px 600px at 10% -10%,
+            #123 0%,
+            transparent 40%
+          ),
+          radial-gradient(1200px 600px at 110% 10%, #234 0%, transparent 40%),
+          linear-gradient(135deg, #05070a, #0b1220 60%, #020409);
+        overflow-x: hidden;
+      }
+      /* NAV */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        backdrop-filter: blur(10px);
+        background: linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.55),
+          rgba(0, 0, 0, 0.25)
+        );
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .nav-wrap {
+        max-width: 1200px;
+        margin: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 20px;
+      }
+      .brand {
+        font-weight: 700;
+        letter-spacing: 0.5px;
+      }
+      .brand span {
+        color: var(--neon);
+      }
+      .nav-cta a {
+        padding: 10px 18px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: #000;
+        font-weight: 700;
+        background: linear-gradient(90deg, var(--neon), var(--gold));
+        box-shadow: 0 0 20px rgba(108, 243, 255, 0.45);
+      }
+      /* HERO */
+      header {
+        position: relative;
+        isolation: isolate;
+        padding: 110px 20px 90px;
+        text-align: center;
+      }
+      header::before {
+        content: "";
+        position: absolute;
+        inset: -40% -10% auto -10%;
+        height: 120%;
+        background: conic-gradient(
+          from 180deg at 50% 50%,
+          transparent,
+          rgba(108, 243, 255, 0.18),
+          transparent 60%
+        );
+        filter: blur(40px);
+        z-index: -1;
+        animation: spin 14s linear infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      header h1 {
+        font-size: clamp(2.2rem, 5vw, 3.4rem);
+        font-weight: 800;
+      }
+      header h1 span {
+        background: linear-gradient(90deg, var(--neon), #9cf);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+      header p {
+        max-width: 720px;
+        margin: 16px auto 0;
+        color: #cfd6e6;
+      }
+      .hero-cta {
+        margin-top: 34px;
+        display: flex;
+        gap: 14px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      .btn {
+        padding: 14px 34px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.25s;
+        position: relative;
+      }
+      .btn.primary {
+        color: #000;
+        background: linear-gradient(90deg, var(--neon), var(--gold));
+        box-shadow: 0 10px 30px rgba(108, 243, 255, 0.35);
+      }
+      .btn.ghost {
+        color: #fff;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.04);
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      /* SECTIONS */
+      section {
+        padding: 90px 6%;
+      }
+      .title {
+        text-align: center;
+        margin-bottom: 56px;
+      }
+      .title h2 {
+        font-size: clamp(1.8rem, 4vw, 2.6rem);
+      }
+      .title p {
+        color: #b8c1d9;
+        margin-top: 10px;
+      }
+      /* CARDS */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 26px;
+      }
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.12),
+          rgba(255, 255, 255, 0.04)
+        );
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 22px;
+        padding: 30px;
+        backdrop-filter: blur(14px);
+        position: relative;
+        overflow: hidden;
+      }
+      .card::after {
+        content: "";
+        position: absolute;
+        inset: auto -40% -60% -40%;
+        height: 120%;
+        background: radial-gradient(
+          50% 50% at 50% 100%,
+          rgba(108, 243, 255, 0.25),
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .card h3 {
+        font-size: 1.35rem;
+        margin-bottom: 10px;
+      }
+      .card p {
+        color: #d6ddf0;
+      }
+      .badge {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #000;
+        background: linear-gradient(90deg, var(--neon), var(--gold));
+      }
+      /* WHY */
+      .why {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 26px;
+      }
+      .why .card {
+        text-align: center;
+      }
+      .icon {
+        font-size: 2.6rem;
+        color: var(--neon);
+      }
+      /* CONTACT */
+      #kontak .wrap {
+        max-width: 820px;
+        margin: auto;
+        text-align: center;
+      }
+      .ig {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 16px 38px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-weight: 800;
+        color: #000;
+        background: linear-gradient(90deg, #f58529, #dd2a7b, #8134af, #515bd4);
+        box-shadow: 0 12px 36px rgba(221, 42, 123, 0.45);
+      }
+      footer {
+        padding: 40px 20px;
+        text-align: center;
+        color: #9aa3bd;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <div class="nav-wrap">
+        <div class="brand">Joki<span>Pro</span></div>
+        <div class="nav-cta"><a href="#kontak">DM Instagram</a></div>
+      </div>
+    </nav>
+
+    <header>
+      <h1>Jasa Joki <span>Profesional</span></h1>
+      <p>
+        Solusi cepat & rahasia untuk joki tugas dan joki coding. Tampilan
+        premium, proses rapi, deadline aman.
+      </p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#layanan">Lihat Layanan</a>
+        <a class="btn ghost" href="#kontak">Chat IG</a>
+      </div>
+    </header>
+
+    <section id="layanan">
+      <div class="title">
+        <h2>Layanan Unggulan</h2>
+        <p>Fokus akademik & teknis, tanpa ribet</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Best Seller</span>
+          <h3>📚 Joki Tugas & Kuliah</h3>
+          <p>
+            Makalah, laporan, presentasi, hingga riset—dikerjakan rapi,
+            orisinal, dan tepat waktu.
+          </p>
+        </div>
+        <div class="card">
+          <span class="badge">Premium</span>
+          <h3>💻 Joki Coding</h3>
+          <p>
+            Website, aplikasi, dan tugas pemrograman. Clean code, siap
+            presentasi.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="title">
+        <h2>Kenapa Kami?</h2>
+        <p>Alasan klien kembali lagi</p>
+      </div>
+      <div class="why">
+        <div class="card">
+          <div class="icon">🔒</div>
+          <h3>Aman & Rahasia</h3>
+          <p>Privasi terjaga, data tidak dibagikan.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⚡</div>
+          <h3>Cepat</h3>
+          <p>Deadline aman, bahkan lebih cepat.</p>
+        </div>
+        <div class="card">
+          <div class="icon">⭐</div>
+          <h3>Profesional</h3>
+          <p>Standar tinggi & komunikasi jelas.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="title">
+        <h2>Cara Order</h2>
+        <p>Mudah, cepat, tanpa ribet</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <h3>1️⃣ DM Instagram</h3>
+          <p>Hubungi kami via Instagram dan jelaskan kebutuhan tugas.</p>
+        </div>
+        <div class="card">
+          <h3>2️⃣ Kirim Detail</h3>
+          <p>Judul, deadline, format, dan ketentuan dosen.</p>
+        </div>
+        <div class="card">
+          <h3>3️⃣ Deal Harga</h3>
+          <p>Diskusi harga & waktu pengerjaan sampai sepakat.</p>
+        </div>
+        <div class="card">
+          <h3>4️⃣ Tugas Selesai</h3>
+          <p>Pengerjaan rapi & tepat waktu, siap dikumpulkan.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="title">
+        <h2>Estimasi Harga</h2>
+        <p>Transparan & menyesuaikan tingkat kesulitan</p>
+      </div>
+      <div class="grid">
+        <div class="card">
+          <span class="badge">Mulai</span>
+          <h3>📚 Joki Tugas</h3>
+          <p>Mulai dari <b>Rp20.000</b><br />Makalah, laporan, presentasi.</p>
+        </div>
+        <div class="card">
+          <span class="badge">Mulai</span>
+          <h3>💻 Joki Coding</h3>
+          <p>
+            Mulai dari <b>Rp50.000</b><br />Website, aplikasi, tugas
+            pemrograman.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="title">
+        <h2>Garansi & Keamanan</h2>
+        <p>Kepuasan klien adalah prioritas kami</p>
+      </div>
+      <div class="why">
+        <div class="card">
+          <div class="icon">🛡️</div>
+          <h3>Data Aman</h3>
+          <p>Privasi terjaga & tidak disebarluaskan.</p>
+        </div>
+        <div class="card">
+          <div class="icon">♻️</div>
+          <h3>Revisi Gratis</h3>
+          <p>Sesuai kesepakatan awal.</p>
+        </div>
+        <div class="card">
+          <div class="icon">📄</div>
+          <h3>Anti Plagiarisme</h3>
+          <p>Orisinal & siap dicek.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontak">
+      <div class="title">
+        <h2>Hubungi Kami</h2>
+        <p>Fast response via Instagram</p>
+      </div>
+      <div class="wrap">
+        <a class="ig" href="https://www.instagram.com/piannn_okee/"
+          >DM Instagram Sekarang</a
+        >
+      </div>
+    </section>
+
+    <footer>© 2025 JokiPro — All Rights Reserved</footer>
+  </body>
+</html>
